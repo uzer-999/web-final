@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TMDB 실시간 상영 영화와 나만의 찜 목록을 확인하는 영화 보드">
+  <title>영화 보드</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="page-intro">
+      <p class="eyebrow">MOVIE DISCOVERY</p>
+      <h1>지금 상영 중</h1>
+      <p>새로운 영화를 발견하고 마음에 드는 작품을 찜해 보세요.</p>
+    </section>
+    <form id="search-form" class="toolbar" role="search">
+      <label class="sr-only" for="q">영화 검색</label>
+      <input id="q" name="q" type="search" placeholder="영화 제목을 검색하세요" autocomplete="off">
+      <button type="submit" class="primary-button">검색</button>
+      <button type="button" id="clear-search" class="secondary-button">상영작 보기</button>
+    </form>
+    <div class="board-tools">
+      <p>검색 결과 <strong id="count">0편</strong> · 찜 <strong id="likeCount">0</strong>편</p>
+      <div class="tool-actions">
+        <label for="view" class="sr-only">보기</label>
+        <select id="view">
+          <option value="all">전체 영화</option>
+          <option value="liked">내가 찜한 영화</option>
+        </select>
+        <label for="sort" class="sr-only">정렬</label>
+        <select id="sort">
+          <option value="rating">평점 높은 순</option>
+          <option value="year">최신 개봉 순</option>
+          <option value="title">제목 가나다순</option>
+        </select>
+        <button type="button" id="clear-liked" class="text-button">찜 모두 지우기</button>
+      </div>
+    </div>
+    <section id="board" class="board" aria-live="polite"></section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>
