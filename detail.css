@@ -1,0 +1,22 @@
+/* detail.css : 영화 상세 페이지 */
+.back { margin: 18px 0 0; }
+#detail { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 28px; margin: 24px 0 40px; align-items: start; }
+.detail-poster .poster, .detail-poster .poster-fallback { display: block; width: 100%; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.detail-poster .poster { height: auto; }
+#detail h1 { margin: 0 0 8px; line-height: 1.25; overflow-wrap: anywhere; }
+.tagline { margin: 0 0 16px; color: var(--muted); font-size: 1.05rem; }
+.detail-rating { margin: 0 0 18px; color: var(--accent); font-weight: 800; }
+.detail-rating span { color: var(--muted); font-size: .88rem; font-weight: 400; }
+.detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.detail-facts div { padding: 12px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.detail-facts dt { margin-bottom: 5px; color: var(--muted); font-size: .82rem; }
+.detail-facts dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.overview { margin-top: 22px; }
+.overview h2 { font-size: 1.1rem; }
+.overview p { line-height: 1.8; white-space: pre-line; }
+.back-link { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 700; text-decoration: none; }
+@media (max-width: 639px) {
+  #detail { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .detail-poster { width: min(220px, 75%); margin: 0 auto; }
+}
+@media (max-width: 360px) { .detail-facts { grid-template-columns: 1fr; } }
