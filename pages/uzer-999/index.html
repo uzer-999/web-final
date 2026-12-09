@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="영화 제목으로 관련 도서를 찾아보는 플러스원 페이지">
+  <title>영화에서 책 찾기</title>
+  <link rel="stylesheet" href="../../common.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="plus-main">
+    <section class="hero">
+      <p class="eyebrow">MOVIE × BOOK</p>
+      <h1>영화에서 책 찾기</h1>
+      <p>영화 제목을 검색어로 사용해 관련 도서를 찾아보세요. 원작 여부는 책 소개와 출판 정보를 직접 확인해 주세요.</p>
+    </section>
+    <form id="book-form" class="search-form" role="search">
+      <label for="movie-title">영화 제목</label>
+      <div class="search-row">
+        <input id="movie-title" name="q" type="search" maxlength="100" placeholder="예: 작은 아씨들" required>
+        <button type="submit">도서 검색</button>
+      </div>
+    </form>
+    <p id="hint" class="hint">검색어를 입력하면 카카오 책 검색 결과를 보여드립니다.</p>
+    <section id="result" class="book-grid" aria-live="polite"></section>
+    <p class="source-note">자료 출처: 카카오 책 검색 API(카카오디벨로퍼스). 검색 결과의 원작 여부는 별도 확인이 필요합니다.</p>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
