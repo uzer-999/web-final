@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고지 | 영화 플러스원</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .notice-section { margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .notice-section h2 { margin-top: 0; font-size: 1.15rem; }
+    .notice-section p, .notice-section li { line-height: 1.8; }
+    .notice-section a { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <h1>고지 및 개인정보 안내</h1>
+    <section class="notice-section">
+      <h2>출처와 라이선스</h2>
+      <p>영화 정보, 검색 결과, 상세 정보 및 포스터 이미지는 <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database(TMDB)</a> API를 통해 제공합니다. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <p>일별 박스오피스의 순위, 영화명, 개봉일 및 관객 수는 <a href="https://www.kobis.or.kr/" target="_blank" rel="noopener">영화진흥위원회 영화관입장권통합전산망(KOBIS)</a> 오픈 API를 통해 제공합니다.</p>
+      <p>포스터 이미지는 TMDB 이미지 서버에서 불러오며, 박스오피스에 표시되는 영화 포스터도 TMDB 검색 결과를 개봉 연도로 확인하여 연결합니다. 검색 결과가 없거나 포스터가 없는 영화는 대체 표지를 표시합니다.</p>
+      <p>이 사이트는 교육용 과제입니다. 별도 플러스원 API 또는 동료 페이지를 추가하면 해당 페이지의 제공기관, API 이용 조건 및 출처를 이 항목에 추가해야 합니다.</p>
+    </section>
+    <section class="notice-section">
+      <h2>키 관리 방법</h2>
+      <p>TMDB와 KOBIS API 키는 루트 폴더의 <code>keys.js</code>에 입력하며, GitHub 저장소에 함께 올라갑니다. 브라우저에서 호출하는 API 키는 배포된 웹사이트와 개발자 도구에서 확인될 수 있습니다.</p>
+      <p>따라서 무료 교육용 키만 사용하며, 결제 정보가 연결된 키, 비밀번호, GitHub 토큰 등 비밀 정보는 저장하지 않습니다. 키가 노출되거나 사용량 문제가 생기면 발급처에서 키를 재발급하는 것을 권장합니다.</p>
+      <p>실제 서비스에서는 API 키를 브라우저에 공개하지 않고 서버 또는 서버리스 함수에서 보관한 뒤 대신 API를 호출해야 합니다.</p>
+    </section>
+    <section class="notice-section">
+      <h2>입력값의 행방</h2>
+      <p>영화 검색창에 입력한 검색어는 TMDB 검색 요청 주소에 포함되어 TMDB로 전달됩니다. 이 사이트 자체의 서버에는 검색어를 저장하지 않습니다.</p>
+      <p>박스오피스 페이지는 어제 날짜를 KOBIS API에 전달하여 일별 박스오피스를 요청합니다. 플러스원 또는 동료 페이지를 추가하면 해당 페이지에서 입력한 값이 전달되는 API와 제공기관을 여기에 명시합니다.</p>
+    </section>
+    <section class="notice-section">
+      <h2>저장값 지우는 법</h2>
+      <p>찜한 영화는 현재 사용 중인 브라우저의 <code>localStorage</code> 중 <code>final-liked</code> 항목에 영화 ID 배열로 저장됩니다. 보드의 <strong>찜 모두 지우기</strong> 버튼을 누르면 저장된 찜 목록을 비울 수 있습니다.</p>
+      <p>이 사이트는 계정 정보나 검색 기록을 자체 저장하지 않습니다. 브라우저 데이터를 직접 삭제하면 이 브라우저에 저장된 찜 목록도 함께 사라집니다.</p>
+    </section>
+  
+      <section>
+        <h2>플러스원 페이지 자료 출처</h2>
+        <p>영화에서 책 찾기 페이지는 카카오 책 검색 API(카카오디벨로퍼스)를 사용합니다. 검색 결과는 관련 도서 후보이며 영화의 공식 원작 여부를 보증하지 않습니다.</p>
+        <p><a href="https://developers.kakao.com/docs/ko/daum-search/dev-guide" target="_blank" rel="noopener noreferrer">카카오 책 검색 API 이용 안내</a></p>
+      </section>
+      <section>
+        <h2>생성형 AI 사용 기록</h2>
+        <p>ChatGPT를 활용해 코드 구조와 기획서 문안의 초안을 작성하고, 작성자가 API 키 설정과 실제 실행 결과를 확인·수정하는 방식으로 사용했습니다.</p>
+      </section>
+</main>
+  <footer id="site-footer"></footer>
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>
